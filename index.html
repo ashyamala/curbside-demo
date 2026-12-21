@@ -5,16 +5,49 @@
 <title>Curbside — Chicago parking explorer</title>
 <style>
 :root{--ink:#183b36;--green:#236b53;--lime:#e3f39b;--paper:#f6f7f2;--muted:#667772;--line:#dce2d9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d88835;outline-offset:3px}header{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;border-bottom:1px solid var(--line);background:#fff}.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.logo{display:inline-grid;place-items:center;background:var(--ink);color:var(--lime);border-radius:12px;width:38px;height:38px;margin-right:10px}.city{font-size:13px;color:var(--muted)}main{max-width:1500px;margin:auto;padding:35px 4%}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;color:var(--green)}h1{font-size:40px;letter-spacing:-1.8px;margin:8px 0} .intro{margin:0 0 25px;color:var(--muted)}.demo{padding:12px 16px;background:#fff4db;border:1px solid #e7d6ae;border-radius:10px;color:#745c29;font-size:13px;margin-bottom:22px}.toolbar{display:flex;gap:12px;margin-bottom:22px}input{flex:1;min-width:0}input,select{border:1px solid var(--line);border-radius:12px;padding:15px;background:white;color:var(--ink)}.layout{display:grid;grid-template-columns:390px 1fr;gap:24px}.list-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px;font-size:13px}.chips{display:flex;gap:7px;margin-bottom:18px}.chip{border:1px solid var(--line);border-radius:30px;padding:8px 14px;background:white;color:var(--ink)}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}.card{display:block;text-align:left;width:100%;padding:20px;margin-bottom:12px;border:1px solid var(--line);border-radius:15px;background:white;color:var(--ink);transition:.15s}.card:hover{transform:translateY(-2px);border-color:#8da69a}.card.selected{border:2px solid var(--green);padding:19px;box-shadow:0 4px 18px #183b360a}.badge{display:inline-block;font-size:11px;font-weight:700;padding:5px 9px;border-radius:6px;background:#e6f1df;color:#38642f}.badge.meter{background:#fff0d5;color:#8c601c}.badge.permit{background:#ece8f7;color:#695183}.card h2{font-size:17px;margin:12px 0 5px}.sub{font-size:12px;color:var(--muted)}.card-foot{display:flex;justify-content:space-between;margin-top:20px;padding-top:13px;border-top:1px solid #eef0ea;font-size:12px}.map{position:relative;min-height:380px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#e9eddf}.map svg{width:100%;height:100%;position:absolute;inset:0}.map-label{position:absolute;left:18px;top:18px;padding:9px 13px;background:#ffffffed;border-radius:8px;font-size:12px;box-shadow:0 3px 12px #183b3610}.pin{position:absolute;border:3px solid white;border-radius:24px;background:var(--ink);color:white;padding:8px 12px;box-shadow:0 3px 12px #183b3633;transform:translate(-50%,-50%);font-weight:700}.pin.selected{background:var(--lime);color:var(--ink);outline:2px solid var(--green)}.map-note{position:absolute;bottom:12px;right:12px;background:#ffffffdf;padding:5px 9px;border-radius:5px;font-size:10px;color:var(--muted)}.details{margin-top:18px;background:white;border:1px solid var(--line);border-radius:18px;padding:24px}.details h2{font-size:22px;margin:8px 0 18px;letter-spacing:-.5px}.rules{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rule{padding:14px;border-radius:10px;background:var(--paper);font-size:13px;line-height:1.6}.rule strong{display:block;margin-bottom:4px}.disclaimer{font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:0}.save{background:var(--ink);color:white;border:0;border-radius:9px;padding:11px 16px;margin-top:18px}.empty{padding:30px 15px;color:var(--muted);line-height:1.7}footer{font-size:11px;color:var(--muted);padding:24px 0;display:flex;justify-content:space-between}@media(min-width:1100px){.map{height:410px}}@media(max-width:850px){.layout{grid-template-columns:1fr}.results{order:2}.visual{order:1}h1{font-size:33px}.toolbar{flex-wrap:wrap}input{flex-basis:100%}select{flex:1}.map{min-height:280px}header{height:70px}.city{font-size:11px}.rules{grid-template-columns:1fr}main{padding-top:25px}.intro{line-height:1.6}}
+
+.lookup{margin:0 0 28px;padding:clamp(18px,3.2vw,30px);background:#fff;border:1px solid var(--line);border-radius:18px}
+.lookup h2{font-size:clamp(22px,3vw,29px);margin:5px 0 9px;letter-spacing:-.6px}
+.lookup p{line-height:1.55;margin:8px 0}
+.lookup-form{margin:20px 0 10px}.lookup-form label{display:block;font-weight:750;margin-bottom:7px}
+.lookup-controls{display:flex;gap:8px}.lookup-controls input{width:100%;min-width:0;font-size:16px}
+.primary{background:var(--ink);color:white;padding:12px 17px;border:0;border-radius:11px;font-weight:700;min-height:44px}
+.primary:disabled{opacity:.65;cursor:wait}.lookup a{color:var(--green)}
+.example{font:inherit;border:0;background:none;color:var(--green);padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+.lookup-hint,.privacy,.source-line{color:var(--muted);font-size:13px}
+.permit-result{padding:15px 17px;margin:16px 0;background:#f2f5ee;border:1px solid var(--line);border-radius:12px}
+.permit-result h3{margin:0 0 6px;font-size:17px}.permit-result ul{margin:8px 0;padding-left:20px}.permit-result li{margin:7px 0;line-height:1.45}
+.permit-result[data-state="error"]{background:#fff4db;border-color:#e7d6ae}
+.sample-title{margin:0 0 10px;font-size:24px;letter-spacing:-.45px}
+@media(max-width:460px){.lookup-controls{flex-direction:column}.lookup-controls input{flex:auto}.lookup-controls .primary{width:100%}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="logo">P</span>curbside<span style="color:#8fac7b">.</span></div><div class="city">CHICAGO &nbsp; / &nbsp; FRONTEND DEMO</div></header>
+<header><div class="brand"><span class="logo">P</span>curbside<span style="color:#8fac7b">.</span></div><div class="city">CHICAGO &nbsp; / &nbsp; BETA</div></header>
 <main><div class="eyebrow">A little less circling.</div><h1>Find your place to park.</h1><p class="intro">Explore the curb. Understand the rules. Get on with your day.</p>
+
+<section class="lookup" aria-labelledby="permit-title">
+  <div class="eyebrow">City of Chicago open data</div>
+  <h2 id="permit-title">Check a residential permit zone</h2>
+  <p>Look up the city’s permit records for your side of the street. This does not tell you if you can park there.</p>
+  <form class="lookup-form" id="permit-form">
+    <label for="permit-address">Chicago street address</label>
+    <div class="lookup-controls">
+      <input id="permit-address" type="text" maxlength="85" required autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g., 6649 W Rascher Ave" aria-describedby="permit-hint">
+      <button class="primary" type="submit" id="permit-submit">Check permit records</button>
+    </div>
+    <p id="permit-hint" class="lookup-hint">Include the house number and street direction (N, S, E, or W). <button type="button" class="example" id="permit-example">Try 6649 W Rascher Ave</button></p>
+  </form>
+  <div id="permit-result" role="status" aria-live="polite" aria-atomic="true"></div>
+  <p class="privacy">Your address stays in this browser. It downloads public records from the city and searches them locally.</p>
+  <p class="source-line"><a href="https://data.cityofchicago.org/Transportation/Parking-Permit-Zones/u9xt-hiju">City of Chicago · Parking Permit Zones</a> · Always check posted signs for hours, temporary restrictions, and other rules.</p>
+</section>
+<h2 class="sample-title">Explore fictional examples</h2>
 <div class="demo"><strong>Sample data only.</strong> Locations, prices, and rules below are fictional examples. This demo cannot determine whether parking is legal or available.</div>
 <div class="toolbar"><input id="search" type="search" aria-label="Search sample streets or neighborhoods" placeholder="Search sample streets or neighborhoods…"><select id="type" aria-label="Parking type"><option value="all">All parking types</option><option value="free">Free parking</option><option value="meter">Metered parking</option><option value="permit">Permit parking</option></select></div>
 <div class="layout"><section class="results" aria-label="Parking results"><div class="chips"><button class="chip active" id="all" aria-pressed="true">Explore all</button><button class="chip" id="saved" aria-pressed="false">Saved places</button></div><div class="list-head"><strong id="count" aria-live="polite"></strong><span>Sample locations</span></div><div id="cards"></div></section>
 <section class="visual" aria-label="Location overview"><div class="map"><svg viewBox="0 0 800 410" preserveAspectRatio="none" aria-label="Illustrative street grid, not a navigable map" role="img"><rect width="800" height="410" fill="#e9eddf"/><path d="M690 0 Q600 100 675 210 T670 410 H800 V0" fill="#c2dedc"/><path d="M610 0 Q520 115 605 220 T590 410" fill="none" stroke="#d2dfbb" stroke-width="48"/><g stroke="#fffdf6" stroke-width="20"><path d="M0 95H660 M0 210H650 M0 325H640 M100 0V410 M250 0V410 M410 0V410 M550 0V410"/></g><g stroke="#d2d8c8" stroke-width="2"><path d="M0 95H660 M0 210H650 M0 325H640 M100 0V410 M250 0V410 M410 0V410 M550 0V410"/></g><g font-family="system-ui" font-size="11" fill="#84917e"><text x="285" y="70" letter-spacing="4">UPTOWN</text><text x="275" y="290" letter-spacing="4">LAKEVIEW</text><text x="710" y="200" transform="rotate(90 710 200)" letter-spacing="3">LAKE MICHIGAN</text></g></svg><div class="map-label">Chicago / illustrative map</div><div id="pins"></div><span class="map-note">Not to scale · fictional pin positions</span></div><div class="details" id="details" aria-live="polite"></div></section></div>
-<footer><span>CURBSIDE · Chicago parking explorer</span><span>Prototype 01 / Built for the city</span></footer></main>
+<footer><span>CURBSIDE · Chicago parking explorer</span><span>Permit lookup beta / Built for the city</span></footer></main>
 <script>
 const places=[
 {id:1,name:'Sample block on N Broadway',area:'Uptown',type:'meter',price:'$2.50 / hr',limit:'2-hour limit',hours:'Example: 8 AM–10 PM',rule:'Example paid parking window. A real app will check the meter schedule and requested parking duration.',x:51,y:37},
@@ -28,7 +61,134 @@ function render(){const q=$('search').value.trim().toLowerCase();const list=plac
 $('count').textContent=list.length+' sample '+(list.length===1?'location':'locations');$('cards').replaceChildren();$('pins').replaceChildren();
 for(const p of list){const b=document.createElement('button');b.className='card'+(p.id===selected?' selected':'');b.setAttribute('aria-pressed',String(p.id===selected));b.innerHTML=`<span class="badge ${p.type}">${labels[p.type]}</span><h2>${p.name}</h2><div class="sub">${p.area} · Chicago · fictional rules</div><div class="card-foot"><strong>${p.price}</strong><span>${p.limit}</span></div>`;b.onclick=()=>{selected=p.id;render()};$('cards').append(b);const pin=document.createElement('button');pin.className='pin'+(p.id===selected?' selected':'');pin.style.left=p.x+'%';pin.style.top=p.y+'%';pin.textContent=p.type==='free'?'Free':p.type==='permit'?'Permit':p.price.split(' /')[0];pin.setAttribute('aria-label','Select '+p.name);pin.onclick=b.onclick;$('pins').append(pin)}
 const p=places.find(p=>p.id===selected);if(!p){$('cards').innerHTML='<div class="empty">No matching sample locations. Try another street, change the parking type, or explore all places.</div>';$('details').innerHTML='<strong>No location selected</strong><p class="disclaimer">Try “Uptown,” “Lakeview,” or clear your filters.</p>';return}
-$('details').innerHTML=`<div class="eyebrow">Understand this curb · demo</div><h2>${p.name}</h2><div class="rules"><div class="rule"><strong>◷ &nbsp; Sample schedule</strong>${p.hours}<br>${p.limit}</div><div class="rule"><strong>ⓘ &nbsp; Sample restriction</strong>${p.rule}</div></div><button class="save" id="save" aria-pressed="${saved.includes(p.id)}">${saved.includes(p.id)?'✓ Saved · remove':'＋ Save this place'}</button><p class="disclaimer" id="save-note">Verify posted signs before parking. No city data or live space availability is connected.</p>`;
+$('details').innerHTML=`<div class="eyebrow">Understand this curb · demo</div><h2>${p.name}</h2><div class="rules"><div class="rule"><strong>◷ &nbsp; Sample schedule</strong>${p.hours}<br>${p.limit}</div><div class="rule"><strong>ⓘ &nbsp; Sample restriction</strong>${p.rule}</div></div><button class="save" id="save" aria-pressed="${saved.includes(p.id)}">${saved.includes(p.id)?'✓ Saved · remove':'＋ Save this place'}</button><p class="disclaimer" id="save-note">Verify posted signs before parking. These examples are not connected to city data or live availability.</p>`;
 $('save').onclick=()=>{saved=saved.includes(p.id)?saved.filter(id=>id!==p.id):[...saved,p.id];let persisted=true;try{localStorage.setItem('curbside-saved',JSON.stringify(saved))}catch{persisted=false}render();if(!persisted&&$('save-note'))$('save-note').textContent='Saved for this session only; browser storage is unavailable.'};}
 $('search').oninput=render;$('type').onchange=render;for(const id of ['all','saved'])$(id).onclick=()=>{savedOnly=id==='saved';for(const key of ['all','saved']){$(key).classList.toggle('active',key===id);$(key).setAttribute('aria-pressed',String(key===id))}render()};render();
-</script></body></html>
+</script>
+<script>
+(() => {
+  const fields = 'zone,odd_even,address_range_low,address_range_high,street_direction,street_name,street_type,second_street_direction,buffer';
+  const maxRows = 20000;
+  const dataset = new URL('https://data.cityofchicago.org/resource/u9xt-hiju.json');
+  dataset.search = new URLSearchParams({'$select':fields,'$where':"status='ACTIVE'",'$limit':String(maxRows),'$order':'row_id'});
+  const directories = {N:'N',NORTH:'N',S:'S',SOUTH:'S',E:'E',EAST:'E',W:'W',WEST:'W'};
+  const suffixes = Object.fromEntries('ST:STREET AVE:AVENUE RD:ROAD BLVD:BOULEVARD DR:DRIVE CT:COURT PL:PLACE TER:TERRACE PKWY:PARKWAY LN:LANE WAY:WAY'.split(' ').flatMap(pair => {
+    const [abbreviation, full] = pair.split(':');
+    return [[abbreviation, abbreviation], [full, abbreviation]];
+  }));
+  const form = document.getElementById('permit-form');
+  const input = document.getElementById('permit-address');
+  const submit = document.getElementById('permit-submit');
+  const example = document.getElementById('permit-example');
+  const panel = document.getElementById('permit-result');
+  let records;
+
+  function clean(value) {
+    return String(value ?? '').trim().toUpperCase().replace(/[.'’]/g,'').replace(/[-\s]+/g,' ');
+  }
+  function parseAddress(text) {
+    const normalized = clean(text).replace(/,\s*CHICAGO(?:,\s*(?:IL|ILLINOIS))?(?:\s+606\d{2})?$/,'');
+    if (!/^[A-Z0-9 ]+$/.test(normalized)) return null;
+    const parts = normalized.split(' ');
+    const numberText = parts.shift();
+    const direction = directories[parts.shift()];
+    if (!/^[1-9]\d{0,4}$/.test(numberText) || !direction || !parts.length) return null;
+    let trailing = '';
+    if (parts.length >= 3 && suffixes[parts.at(-2)] && directories[parts.at(-1)]) {
+      trailing = directories[parts.pop()];
+    }
+    const suffix = parts.length > 1 ? (suffixes[parts.at(-1)] || '') : '';
+    if (suffix) parts.pop();
+    return {number:Number(numberText),direction,name:parts.join(' '),suffix,trailing};
+  }
+  async function loadRecords() {
+    if (records) return records;
+    const signal = new AbortController();
+    const timeout = setTimeout(() => signal.abort(), 14000);
+    try {
+      const response = await fetch(dataset, {signal:signal.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      if (!response.ok) throw new Error('City data unavailable');
+      const rows = await response.json();
+      if (!Array.isArray(rows) || !rows.length || rows.length >= maxRows || !rows.some(row => row.street_name && row.zone)) {
+        throw new Error('Unexpected or incomplete city dataset');
+      }
+      records = rows;
+      return rows;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  function lookup(rows, address) {
+    const parity = address.number % 2 ? 'O' : 'E';
+    return rows.filter(row => {
+      const lo = Number(row.address_range_low), hi = Number(row.address_range_high);
+      return row.zone && ['Y','N'].includes(row.buffer) &&
+        clean(row.street_direction) === address.direction &&
+        clean(row.street_name) === address.name &&
+        (!address.suffix || clean(row.street_type) === address.suffix) &&
+        clean(row.second_street_direction) === address.trailing &&
+        row.odd_even === parity && lo > 0 && hi >= lo && lo <= address.number && address.number <= hi;
+    }).sort((a,b) => a.buffer.localeCompare(b.buffer) || Number(a.zone) - Number(b.zone));
+  }
+  function addText(parent, tag, value) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    parent.append(node);
+    return node;
+  }
+  function show(state, title, message, matches = []) {
+    panel.replaceChildren();
+    const box = document.createElement('div');
+    box.className = 'permit-result';
+    box.dataset.state = state;
+    addText(box, 'h3', title);
+    addText(box, 'p', message);
+    if (matches.length) {
+      const list = document.createElement('ul');
+      const seen = new Set();
+      for (const row of matches) {
+        const street = [row.street_direction,row.street_name,row.street_type,row.second_street_direction].filter(Boolean).join(' ');
+        const line = 'Zone '+row.zone+' · '+(row.buffer === 'N' ? 'Signed range in city records' : 'Resident eligibility buffer only')+
+          ' · '+row.address_range_low+'–'+row.address_range_high+' '+street+' ('+(row.odd_even === 'O' ? 'odd' : 'even')+' side)';
+        if (!seen.has(line)) addText(list, 'li', line);
+        seen.add(line);
+      }
+      box.append(list);
+    }
+    panel.append(box);
+  }
+  input.addEventListener('input', () => panel.replaceChildren());
+  example.addEventListener('click', () => {
+    input.value = '6649 W Rascher Ave';
+    form.requestSubmit();
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const address = parseAddress(input.value);
+    if (!address) {
+      show('error','Check the address format','Use a house number, street direction, and street name, such as 6649 W Rascher Ave.');
+      input.focus();
+      return;
+    }
+    submit.disabled = example.disabled = input.readOnly = true;
+    show('loading','Checking city records…','Searching for the address range and the odd or even side of the street.');
+    try {
+      const rows = await loadRecords();
+      const matches = lookup(rows,address);
+      if (!matches.length) {
+        show('none','No active permit record found','Double-check the street direction and suffix. No match is not permission to park; other restrictions may still apply.');
+      } else if (matches.some(row => row.buffer === 'N')) {
+        show('signed','Signed permit range found','The city lists a signed zone on this side of the street. Check the posted signs for when the permit is required and for other restrictions.',matches);
+      } else {
+        show('buffer','Permit eligibility buffer found','The city lists resident permit eligibility for a nearby zone, not signs for that zone on this segment. Check posted signs for other rules.',matches);
+      }
+    } catch {
+      show('error','City records could not be loaded','Try again in a moment or open the city dataset below. This is not a no-match result.');
+    } finally {
+      submit.disabled = example.disabled = input.readOnly = false;
+    }
+  });
+})();
+</script>
+</body></html>
+
